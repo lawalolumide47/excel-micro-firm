@@ -1,0 +1,94 @@
+{% extends "core/base.html" %}
+
+{% block title %}Our Impact — {{ site.company_name }}{% endblock %}
+
+{% block content %}
+<section class="page-banner">
+  <div class="container">
+    <h1>Empowering People. Strengthening Communities.</h1>
+    <p>Discover Our Commitment to Financial Inclusion and Economic Development.</p>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <h2>Our Areas of Impact</h2>
+    <div class="grid grid-3" style="margin-top:32px;">
+      <div class="card"><div class="icon">🌍</div><h3>Financial Inclusion</h3><p>Promoting access to financial opportunities for individuals and communities with limited access to conventional banking.</p></div>
+      <div class="card"><div class="icon">🚀</div><h3>Entrepreneurship</h3><p>Supporting the development and growth of micro-enterprises and small businesses.</p></div>
+      <div class="card"><div class="icon">👩‍💼</div><h3>Women's Empowerment</h3><p>Encouraging women's participation in business and economic activities.</p></div>
+      <div class="card"><div class="icon">📉</div><h3>Poverty Reduction</h3><p>Promoting economic opportunities that can improve household income and living conditions.</p></div>
+      <div class="card"><div class="icon">📚</div><h3>Financial Education</h3><p>Encouraging better financial decisions through financial literacy and awareness.</p></div>
+      <div class="card"><div class="icon">🏘️</div><h3>Community Development</h3><p>Contributing to stronger and more economically sustainable communities.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section-light">
+  <div class="container">
+    <h2>Photo Gallery</h2>
+    {% if images %}
+      <div class="gallery" style="margin-top:32px;">
+        {% for img in images %}
+          <figure class="gallery-item" tabindex="0">
+            <img src="{{ img.image.url }}" alt="{{ img.caption|default:img.get_category_display }}">
+            {% if img.caption %}<figcaption>{{ img.caption }}</figcaption>{% endif %}
+          </figure>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="muted" style="margin-top:16px;">Photos from our community activities will appear here.</p>
+    {% endif %}
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <h2>Stories of Opportunity and Growth</h2>
+    {% if stories %}
+      <div class="grid grid-3" style="margin-top:32px;">
+        {% for story in stories %}
+          <div class="card story-card">
+            {% if story.image %}<img src="{{ story.image.url }}" alt="{{ story.name }}" class="story-image">{% endif %}
+            <h3>{{ story.name }}</h3>
+            {% if story.background %}<p class="muted" style="font-size:.9rem;">{{ story.background }}</p>{% endif %}
+            <p>{{ story.story }}</p>
+            {% if story.impact %}<p><strong>Impact:</strong> {{ story.impact }}</p>{% endif %}
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="muted" style="margin-top:16px;">Approved customer and community success stories will be published here.</p>
+    {% endif %}
+  </div>
+</section>
+
+<section class="cta-banner">
+  <div class="container text-center">
+    <h2>Be Part of the Change.</h2>
+    <p>Together, we can create more opportunities and build stronger communities.</p>
+    <a href="{% url 'contact' %}" class="btn btn-secondary">Connect With Us</a>
+  </div>
+</section>
+
+<dialog id="lightbox" class="lightbox">
+  <img id="lightbox-img" src="" alt="">
+  <button class="lightbox-close" aria-label="Close" onclick="document.getElementById('lightbox').close()">✕</button>
+</dialog>
+
+<script>
+  document.querySelectorAll('.gallery-item').forEach(function (el) {
+    el.addEventListener('click', function () {
+      const img = el.querySelector('img');
+      const lb = document.getElementById('lightbox');
+      const lbImg = document.getElementById('lightbox-img');
+      lbImg.src = img.src;
+      lbImg.alt = img.alt;
+      lb.showModal();
+    });
+  });
+  document.getElementById('lightbox').addEventListener('click', function (e) {
+    if (e.target === this) this.close();
+  });
+</script>
+{% endblock %}

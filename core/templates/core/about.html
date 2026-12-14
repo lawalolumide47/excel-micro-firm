@@ -1,0 +1,78 @@
+{% extends "core/base.html" %}
+{% load content %}
+
+{% block title %}About Us — {{ site.company_name }}{% endblock %}
+
+{% block content %}
+<section class="page-banner">
+  <div class="container">
+    <h1>About Excel Micro Firm Limited</h1>
+    <p>Our Story, Our Purpose, Our Commitment.</p>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <h2>Who We Are</h2>
+    <p style="max-width:820px;">{% c "about.who_we_are" "Excel Micro Firm Limited is a social and financial institution established with a commitment to improving access to financial opportunities for individuals, small businesses and underserved communities. We believe that financial inclusion is an important tool for economic development. By supporting responsible access to financial services and promoting financial literacy, we aim to contribute to entrepreneurship, poverty reduction and improved living standards." %}</p>
+  </div>
+</section>
+
+<section class="section-light">
+  <div class="container">
+    <h2>Our Vision</h2>
+    <p style="max-width:820px;margin-bottom:32px;">{% c "about.vision" "To create an inclusive financial environment where individuals, entrepreneurs and underserved communities have access to opportunities that improve their economic well-being and quality of life." %}</p>
+    <div class="grid grid-3">
+      <div class="card"><h3>Financial Inclusion</h3><p>Expanding access to financial services.</p></div>
+      <div class="card"><h3>Entrepreneurship & Job Creation</h3><p>Supporting business growth and employment.</p></div>
+      <div class="card"><h3>Poverty Reduction</h3><p>Improving household economic outcomes.</p></div>
+      <div class="card"><h3>Women's Empowerment</h3><p>Promoting women's economic participation.</p></div>
+      <div class="card"><h3>Savings & Risk Protection</h3><p>Building financial resilience.</p></div>
+      <div class="card"><h3>Institutional Sustainability</h3><p>Ensuring lasting impact.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <h2>Our Mission</h2>
+    <p style="max-width:820px;">{% c "about.mission" "To provide accessible and affordable financial services, including small loans, savings, insurance and payment solutions, to low-income individuals, micro-enterprises and marginalised groups excluded from traditional banking. We aim to combine financial access with business support and financial literacy to encourage responsible credit use, savings, self-reliance, entrepreneurship and lasting poverty reduction." %}</p>
+  </div>
+</section>
+
+<section class="section-light">
+  <div class="container">
+    <h2>Our Core Values</h2>
+    <div class="grid grid-3" style="margin-top:32px;">
+      <div class="card"><div class="icon">🤝</div><h3>Integrity</h3><p>Conducting our activities with honesty and accountability.</p></div>
+      <div class="card"><div class="icon">🌍</div><h3>Inclusion</h3><p>Making financial opportunities accessible to underserved communities.</p></div>
+      <div class="card"><div class="icon">⚖️</div><h3>Responsibility</h3><p>Encouraging responsible financial practices.</p></div>
+      <div class="card"><div class="icon">💪</div><h3>Empowerment</h3><p>Supporting individuals and businesses to achieve their potential.</p></div>
+      <div class="card"><div class="icon">💡</div><h3>Innovation</h3><p>Seeking better ways to deliver financial solutions.</p></div>
+      <div class="card"><div class="icon">🌱</div><h3>Sustainability</h3><p>Promoting lasting economic and institutional development.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <h2>Creating Impact Beyond Finance</h2>
+    <p style="max-width:820px;margin-bottom:24px;">Our social commitment extends beyond the financial services we provide. We are dedicated to:</p>
+    <ul class="check-list">
+      <li>Supporting small businesses.</li>
+      <li>Encouraging women's economic participation.</li>
+      <li>Promoting financial education.</li>
+      <li>Supporting underserved communities.</li>
+      <li>Reducing dependence on informal, high-cost lending.</li>
+      <li>Encouraging sustainable economic activities.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="cta-banner">
+  <div class="container text-center">
+    <h2>Join Us in Building a Better Financial Future.</h2>
+    <a href="{% url 'contact' %}" class="btn btn-secondary">Contact Excel Micro Firm Limited</a>
+  </div>
+</section>
+{% endblock %}

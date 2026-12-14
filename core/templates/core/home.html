@@ -1,0 +1,129 @@
+{% extends "core/base.html" %}
+{% load static content %}
+
+{% block content %}
+<section class="hero">
+  <div class="hero-layout">
+    
+    <!-- Left Side: Text Only -->
+    <div class="hero-left">
+      <div class="hero-content">
+        <h1>{% c "home.hero.heading" "Financial Solutions for a Stronger, More Prosperous You." %}</h1>
+        <p>{% c "home.hero.subheading" "At Excel Micro Firm Limited, we believe that access to financial services creates opportunities for individuals, entrepreneurs and communities. We are committed to supporting financial inclusion, business growth and improved livelihoods through accessible financial solutions." %}</p>
+        <div class="hero-actions">
+          <a href="{% url 'services' %}" class="btn btn-secondary">Explore Our Services</a>
+          <a href="{% url 'contact' %}" class="btn btn-primary">Contact Us</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Side: Image (Takes 40% width and full height) -->
+    <div class="hero-right">
+      <img src="{% static 'img/header-picture.png' %}" alt="Header Picture">
+    </div>
+
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <h2>Who We Are</h2>
+    <p style="max-width:780px;">{% c "home.who_we_are" "Excel Micro Firm Limited is a social and financial institution committed to making financial services more accessible to individuals, micro-enterprises and underserved communities. We recognise the challenges faced by people who have limited access to traditional banking services. Through our commitment to financial inclusion, entrepreneurship and responsible financial support, we seek to create opportunities that improve livelihoods and strengthen communities." %}</p>
+    <a href="{% url 'about' %}" class="btn btn-outline" style="margin-top:20px;">Learn More</a>
+  </div>
+</section>
+
+<section class="section-light">
+  <div class="container">
+    <h2>Our Core Areas of Focus</h2>
+    <div class="grid grid-3" style="margin-top:32px;">
+      <div class="card">
+        <div class="card-image"><img src="{% static 'img/focus/financial-inclusion.png' %}" alt="Financial Inclusion" onerror="this.parentElement.style.display='none'"></div>
+        <h3>Financial Inclusion</h3>
+        <p>Expanding access to financial services for underserved individuals and communities.</p>
+      </div>
+      <div class="card">
+        <div class="card-image"><img src="{% static 'img/focus/entrepreneurship.png' %}" alt="Entrepreneurship" onerror="this.parentElement.style.display='none'"></div>
+        <h3>Entrepreneurship</h3>
+        <p>Supporting small businesses and entrepreneurs with opportunities for growth.</p>
+      </div>
+      <div class="card">
+        <div class="card-image"><img src="{% static 'img/focus/poverty-reduction.png' %}" alt="Poverty Reduction" onerror="this.parentElement.style.display='none'"></div>
+        <h3>Poverty Reduction</h3>
+        <p>Helping individuals and households improve their economic circumstances.</p>
+      </div>
+      <div class="card">
+        <div class="card-image"><img src="{% static 'img/focus/women-empowerment.png' %}" alt="Women's Empowerment" onerror="this.parentElement.style.display='none'"></div>
+        <h3>Women's Empowerment</h3>
+        <p>Promoting women's participation in business and economic development.</p>
+      </div>
+      <div class="card">
+        <div class="card-image"><img src="{% static 'img/focus/savings-risk-protection.png' %}" alt="Savings and Risk Protection" onerror="this.parentElement.style.display='none'"></div>
+        <h3>Savings and Risk Protection</h3>
+        <p>Encouraging savings and promoting financial resilience.</p>
+      </div>
+      <div class="card">
+        <div class="card-image"><img src="{% static 'img/focus/community-development.png' %}" alt="Community Development" onerror="this.parentElement.style.display='none'"></div>
+        <h3>Community Development</h3>
+        <p>Supporting stronger and more economically sustainable communities.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <h2>Our Financial Services</h2>
+    <div class="grid grid-3" style="margin-top:32px;">
+      {% for service in services %}
+        <div class="card">
+          <div class="card-image">
+            <img src="{% static 'img/services/' %}{{ service.title|slugify }}.png"
+                 alt="{{ service.title }}"
+                 onerror="this.parentElement.style.display='none'">
+          </div>
+          <h3>{{ service.title }}</h3>
+          <p>{{ service.description|truncatewords:22 }}</p>
+          <a href="{% url 'services' %}">Learn More →</a>
+        </div>
+      {% empty %}
+        <div class="card">
+          <div class="card-image"><img src="{% static 'img/services/small-loans.png' %}" alt="Small Loans" onerror="this.parentElement.style.display='none'"></div>
+          <h3>Small Loans</h3>
+          <p>Accessible credit for individuals and micro-enterprises.</p>
+          <a href="{% url 'services' %}">Learn More →</a>
+        </div>
+        <div class="card">
+          <div class="card-image"><img src="{% static 'img/services/savings-services.png' %}" alt="Savings Services" onerror="this.parentElement.style.display='none'"></div>
+          <h3>Savings Services</h3>
+          <p>Build financial security through regular savings.</p>
+          <a href="{% url 'services' %}">Learn More →</a>
+        </div>
+        <div class="card">
+          <div class="card-image"><img src="{% static 'img/services/financial-literacy.png' %}" alt="Financial Literacy" onerror="this.parentElement.style.display='none'"></div>
+          <h3>Financial Literacy</h3>
+          <p>Learn to budget, save and manage credit responsibly.</p>
+          <a href="{% url 'services' %}">Learn More →</a>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="cta-banner">
+  <div class="container text-center">
+    <h2>Building Opportunities. Empowering Communities.</h2>
+    <p>Our commitment goes beyond providing financial services. We aim to support individuals, empower entrepreneurs and contribute to the economic development of underserved communities.</p>
+    <a href="{% url 'contact' %}" class="btn btn-secondary">Contact Us</a>
+  </div>
+</section>
+
+<section>
+  <div class="container text-center">
+    <h2>Your Financial Growth Matters to Us.</h2>
+    <p class="muted" style="max-width:640px;margin:16px auto 32px;">Take the next step towards financial opportunities and business growth. Connect with Excel Micro Firm Limited today.</p>
+    <a href="{% url 'contact' %}" class="btn btn-primary" style="margin-right:12px;">Contact Us</a>
+    <a href="{% url 'services' %}" class="btn btn-outline">Explore Our Services</a>
+  </div>
+</section>
+{% endblock %}
