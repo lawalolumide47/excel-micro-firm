@@ -48,56 +48,16 @@
           </p>
           {% endif %}
         </div>
-
-        {% if site.facebook or site.instagram or site.linkedin %}
-        <h3 style="margin-top:32px;">Follow Us</h3>
-        <div class="socials">
-          {% if site.facebook %}<a href="{{ site.facebook }}" target="_blank" rel="noopener">Facebook</a>{% endif %}
-          {% if site.instagram %}<a href="{{ site.instagram }}" target="_blank" rel="noopener">Instagram</a>{% endif %}
-          {% if site.linkedin %}<a href="{{ site.linkedin }}" target="_blank" rel="noopener">LinkedIn</a>{% endif %}
-        </div>
-        {% endif %}
       </div>
 
       <div>
         <h2>Send an Enquiry</h2>
-        <form method="post" class="contact-form" novalidate>
-          {% csrf_token %}
-          {{ form.website }}
-          <div class="form-field">
-            <label for="{{ form.name.id_for_label }}">Full Name *</label>
-            {{ form.name }}
-            {{ form.name.errors }}
-          </div>
-          <div class="form-field">
-            <label for="{{ form.email.id_for_label }}">Email Address *</label>
-            {{ form.email }}
-            {{ form.email.errors }}
-          </div>
-          <div class="form-field">
-            <label for="{{ form.phone.id_for_label }}">Phone Number</label>
-            {{ form.phone }}
-            {{ form.phone.errors }}
-          </div>
-          <div class="form-field">
-            <label for="{{ form.category.id_for_label }}">Subject / Enquiry Category *</label>
-            {{ form.category }}
-            {{ form.category.errors }}
-          </div>
-          <div class="form-field">
-            <label for="{{ form.message.id_for_label }}">Message *</label>
-            {{ form.message }}
-            {{ form.message.errors }}
-          </div>
-          <div class="form-field consent-field">
-            <label class="consent-label">
-              {{ form.consent }}
-              <span>I consent to Excel Micro Firm Limited storing my details to respond to this enquiry.</span>
-            </label>
-            {{ form.consent.errors }}
-          </div>
-          <button type="submit" class="btn btn-primary">Send Message</button>
-        </form>
+        <p style="margin-bottom: 20px; color: var(--grey);">
+          Click the button below to fill out our enquiry form. Your message goes directly to our team.
+        </p>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSd6whZNMfOkr6cMHes6NWGMpzCYM35Kz4G4qaoM2lSfVCoWCA/viewform?usp=publish-editor" target="_blank" rel="noopener" class="btn btn-primary">
+          Open Enquiry Form
+        </a>
       </div>
     </div>
   </div>
